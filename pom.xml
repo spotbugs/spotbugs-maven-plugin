@@ -148,7 +148,7 @@
         <plexusComponentAnnotationsVersion>2.2.0</plexusComponentAnnotationsVersion>
         <plexusResourcesVersion>1.4.1</plexusResourcesVersion>
         <plexusUtilsVersion>4.2.0</plexusUtilsVersion>
-        <plexusVelocityVersion>2.4.0</plexusVelocityVersion>
+        <plexusVelocityVersion>2.4.1</plexusVelocityVersion>
         <plexusXmlVersion>3.1.1</plexusXmlVersion>
 
         <download-plugin.version>2.2.0</download-plugin.version>
