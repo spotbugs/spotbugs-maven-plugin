@@ -670,6 +670,18 @@
         </pluginManagement>
 
         <plugins>
+            <!-- TODO: JWL Delete after base-parent 65 released -->
+            <plugin>
+                <groupId>org.openrewrite.maven</groupId>
+                <artifactId>rewrite-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>default</id>
+                        <phase>none</phase>
+                    </execution>
+                </executions>
+            </plugin>
+
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>build-helper-maven-plugin</artifactId>
@@ -916,19 +928,6 @@
                         </goals>
                     </execution>
                 </executions>
-            </plugin>
-
-            <plugin>
-                <groupId>org.openrewrite.maven</groupId>
-                <artifactId>rewrite-maven-plugin</artifactId>
-                <configuration>
-                    <exclusions>
-                        <!-- Open rewrite cannot handle non packaged groovy files used by maven invoker. -->
-                        <exclusion>**/*verify.groovy</exclusion>
-                        <!-- Open rewrite cannot handle groovy traits. -->
-                        <exclusion>**/*SpotBugsPluginsTrait.groovy</exclusion>
-                    </exclusions>
-                </configuration>
             </plugin>
 
             <plugin>
