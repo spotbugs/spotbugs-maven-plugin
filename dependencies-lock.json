@@ -18,11 +18,11 @@
   }, {
     "groupId" : "com.github.hazendaz",
     "artifactId" : "javabean-tester",
-    "version" : "2.12.2",
+    "version" : "2.13.0",
     "scope" : "test",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:CtGB2S4Gn3tEvLhQ4ZfN8ZzTL78Jz3rNWt4+iJSBQHtXH1mb3FFztf3DQK2+rCXcNCK8V9hwwRsa4kzN2hLi8A=="
+    "integrity" : "sha512:l7oqSjpBjFODPx8CPAPs92+ayxYuDzlYL+B7YK1EQJKvk7dDzqwFDQZ41AxLdKdfFYivN+9cqmET2iNZ2XadiA=="
   }, {
     "groupId" : "com.github.javaparser",
     "artifactId" : "javaparser-core",
@@ -74,19 +74,19 @@
   }, {
     "groupId" : "com.google.code.gson",
     "artifactId" : "gson",
-    "version" : "2.14.0",
+    "version" : "2.15.0",
     "scope" : "compile",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:0EDRmkfKLfMzZUk/mBOh0KQLkWhffYfKRFuY03tMG4ATFK74eUDci0PdGwuW9tXm5ClneL8a+Nv7EJFCWzfaIQ=="
+    "integrity" : "sha512:YxMuORAs2Ah3prYfhNdKOfSAuhLbHxrOhquKiw+YzibdQ7CDD0BJbzJwDfAVa6Pf5K9N8VZXJjUBBxQDBSh8Bw=="
   }, {
     "groupId" : "com.google.errorprone",
     "artifactId" : "error_prone_annotations",
-    "version" : "2.50.0",
+    "version" : "2.53.0",
     "scope" : "provided",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:+GexofvAV/z8N8L6hggvWWWtahxFNz6sbPpuwFjO2/ezSKtPPU/qLU0QXsxAHBTyTZsW80RQfhJqIh1QUyy4sg=="
+    "integrity" : "sha512:v5kIyGzXdLa3UJvB/YOOvCMXLbX/TUxpdrCSPvz1phVamd8k1arcnt/WyJciK8/fu6/24p/flXLfT/FtN5mKJA=="
   }, {
     "groupId" : "com.google.guava",
     "artifactId" : "failureaccess",
@@ -98,11 +98,11 @@
   }, {
     "groupId" : "com.google.guava",
     "artifactId" : "guava",
-    "version" : "33.7.1-jre",
+    "version" : "33.8.0-jre",
     "scope" : "provided",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:tPJ074khi11UHhlAJEMajdvr9Hbzt1N+kJXXiHa1Ha+h7VZ8TCaCLNP0Bi+kQ+wausocuzEm5RKPAwhMOBSRKw=="
+    "integrity" : "sha512:75LcLvwh9+akU8o6kF4lhT4fw3Wl7FGzdYFfVepyJIoGJTSolh11bqHefZXxuNDspaLcMq6uvqbwyAjgDEdsgg=="
   }, {
     "groupId" : "com.google.inject",
     "artifactId" : "guice",
@@ -179,27 +179,27 @@
   }, {
     "groupId" : "jaxen",
     "artifactId" : "jaxen",
-    "version" : "2.0.6",
+    "version" : "2.1.0",
     "scope" : "runtime",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:+Ur0PXJkkRyYKEswP/AFHvNuG33esDAPKN0AWPxh0s6i8nMseCy/uTZ1M+jlbNQIY4PVfA1EKWHq6rZ6Sgza+Q=="
+    "integrity" : "sha512:CXqRYVuBLfXFfBfigHP6RyGsS5eS9Qji6n0Ou4nxxjsKOEBtCMf0O7ka2ktMpb8t9dthf569Nlv6n11ZN4mnJg=="
   }, {
     "groupId" : "net.bytebuddy",
     "artifactId" : "byte-buddy-agent",
-    "version" : "1.18.15",
+    "version" : "1.18.17",
     "scope" : "test",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:GBjojkgupMVURxX6ViS87KZqGLbqBGCLQBke/jV81cr0IdMoC6mW1wrZStQ1XV+H180/PivETWnSjk/txqN37A=="
+    "integrity" : "sha512:7HWPMORe4g69KRA3IXYUnPX/jzHrcAibQmunXYQMSFmxPRLPPkST7VNuaFrI7g3sWeFL3xcCIxKHRUrkcgqVIA=="
   }, {
     "groupId" : "net.bytebuddy",
     "artifactId" : "byte-buddy",
-    "version" : "1.18.15",
+    "version" : "1.18.17",
     "scope" : "test",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:/0n0Uz7PbbEiUYw1zcE6onu8QELLRR/xrneGc8b4YmvaJb0UOnaUffV9aScQ6Fg1TiUcLg1LsUT0K3VMn7Uppg=="
+    "integrity" : "sha512:OET2XH8wMy/Mhgh39+/siOowY1x6geFD91fVZI6PHNBmZTU5k49gJKfzJPDLgR2u7aJmIZ73E9fAGgVO1S8+dQ=="
   }, {
     "groupId" : "net.sf.saxon",
     "artifactId" : "Saxon-HE",
@@ -211,19 +211,19 @@
   }, {
     "groupId" : "nl.jqno.equalsverifier",
     "artifactId" : "equalsverifier",
-    "version" : "4.5",
+    "version" : "4.5.2",
     "scope" : "test",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:t0vuWhVB/tnb7t6ibljmHdfkWS5m076iNA2AX6Y8PShKfdeprEjd7G4/fCrDYZ46Drlw2AR0k0GaDCQVt3llPw=="
+    "integrity" : "sha512:DGbUYTIYRk239FRytFd9ziYBX0NSGZhd1arML2yNUwhp+zNw5ubxIPgKjBq18ij7lXAKW4a1O4IwpNLQ0xT1NQ=="
   }, {
     "groupId" : "org.apache.bcel",
     "artifactId" : "bcel",
-    "version" : "6.13.0",
+    "version" : "6.14.1",
     "scope" : "compile",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:cXFkzcdzKr12b+4kmRMHc9Gmh5PHaBZpCYk3qaZYwhQQyoKiDuDIAKZ21HpgPiYZph6YoLUcdSRyb1KGpSQUIA=="
+    "integrity" : "sha512:dDve7i2FFmBw6ZHpzuNxQFMtqPofLxU47FoRXBLoK9rvlvhqXqhZNOtnAFh473RXNvCbq+k0Pn2HyK709dtnMw=="
   }, {
     "groupId" : "org.apache.commons",
     "artifactId" : "commons-compress",
@@ -243,11 +243,11 @@
   }, {
     "groupId" : "org.apache.commons",
     "artifactId" : "commons-lang3",
-    "version" : "3.21.0",
+    "version" : "3.22.0",
     "scope" : "compile",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:g5vUoOY6gjNMRvesrVINrFaQDIxOo+ZjgRweiGPeQW3yu4/zNMQHyvbLbSD7iSxscw1/JxvVnFyXNhHtL4kLNw=="
+    "integrity" : "sha512:y0ZO0WxEWHEAvL2AH3dhI3bFzQeUYzV9mt2LLnAxS+TEaRU3+PiI4EDg8MlhUwY6yjsGRecLJraLQPMqQMoomw=="
   }, {
     "groupId" : "org.apache.commons",
     "artifactId" : "commons-text",
@@ -259,51 +259,51 @@
   }, {
     "groupId" : "org.apache.groovy",
     "artifactId" : "groovy-docgenerator",
-    "version" : "6.0.0",
+    "version" : "6.0.1",
     "scope" : "compile",
     "type" : "jar",
     "optional" : true,
-    "integrity" : "sha512:F+or4zX/awCqN1rLYazEWSRAzXa1htebw0unfvuGxMT4/ANjCgUtrCAiS+vnJW85+e9JYqGuqnVoqisrZjfl1w=="
+    "integrity" : "sha512:3DaTlWOtWBS3DXkyP4LHroNfzvb/HFIg3j8Z9Fakr8GDi3jBtlIe8JPLJQ5Sn55GZQ96HvGUcHrGLXq4RHVOTQ=="
   }, {
     "groupId" : "org.apache.groovy",
     "artifactId" : "groovy-groovydoc",
-    "version" : "6.0.0",
+    "version" : "6.0.1",
     "scope" : "compile",
     "type" : "jar",
     "optional" : true,
-    "integrity" : "sha512:hnu/H4J1bC+FxdKny5i1mUyng+Dznxc7SeIxXITrdsJdsx3KQwIbxBeCEKSwTsKmrv6fN7v3AhMnPzA35BQASw=="
+    "integrity" : "sha512:goAUY9UGut8hD4nzQkrnJ5PPuMnhn0wp91V7IFERjHXZnZEcXNm3euf6n7tXgMi7WIF17+DWSZwzbGpyYUFAiQ=="
   }, {
     "groupId" : "org.apache.groovy",
     "artifactId" : "groovy-json",
-    "version" : "6.0.0",
+    "version" : "6.0.1",
     "scope" : "compile",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:IKrpVNUP2ZIcX9gVxg0NYnFJGt/E/z/ZDS60MnKGeFcEhi/DEDp9kLAYr2rgEe3IUFGXGA8mCAhjJ+ep7iZf0A=="
+    "integrity" : "sha512:6FhXGBXcoB/Mc0waYX41Gs83Wo2+z7+FecuB5gkvofKxpRwqeI1mIdj9sShqG5Uz4zsqTlVQfN77kPqsd/wP/Q=="
   }, {
     "groupId" : "org.apache.groovy",
     "artifactId" : "groovy-templates",
-    "version" : "6.0.0",
+    "version" : "6.0.1",
     "scope" : "compile",
     "type" : "jar",
     "optional" : true,
-    "integrity" : "sha512:Dq9kDywT8y68fTHA6pusBWdyXMgYgzhzXF/sN2kV7yOTRd6f87YN6om2ivLsa+cyQ7JU62mGctnd3AtGA9FoXA=="
+    "integrity" : "sha512:zQTXijVhHsdmhAWG3GUUaO3AQhY3Qib4o4xMll+cb9fGinfiNaZD11m8YU3EdLy/XAeJ6o59GenYjMMmo99qcQ=="
   }, {
     "groupId" : "org.apache.groovy",
     "artifactId" : "groovy-xml",
-    "version" : "6.0.0",
+    "version" : "6.0.1",
     "scope" : "compile",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:it3KC/hQT3TGc/6ieAxTuq10ADGO3kn9CoOoz4dPB+aBIrRhmkLyT4HtUCp+CNlw9vjr8d8STGqT3kOnFX+8Eg=="
+    "integrity" : "sha512:oeOK6PSu7+VvAM6iNKElL40m+4kQD/DTShLij9QwRRrKJD43ItVkVM0xgWvYcwG8O/n5YCx3c3Ll1ME2qFaUCA=="
   }, {
     "groupId" : "org.apache.groovy",
     "artifactId" : "groovy",
-    "version" : "6.0.0",
+    "version" : "6.0.1",
     "scope" : "compile",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:j0QXgJJICQVqUdr2bWDA+T6/JdHHH5ZsRSplocDegRCwPrB7en5FZwJOEnbpYQkaeingTkGeGltobnCJexdq0A=="
+    "integrity" : "sha512:zAgVQ8pqKcek0esy3PjNyT2Z2iOuKvhzdoqJBZpYhGYJI3QMKZDPipJGuiUzjnCgE9P0Pdw6UDhjYkh1v5mVJA=="
   }, {
     "groupId" : "org.apache.httpcomponents",
     "artifactId" : "httpclient",
@@ -427,11 +427,11 @@
   }, {
     "groupId" : "org.apache.maven.reporting",
     "artifactId" : "maven-reporting-api",
-    "version" : "4.0.0",
+    "version" : "4.1.0",
     "scope" : "compile",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:WnasTX2bvSyDS/oWBiu/lSNYjkrOm639KCC1zFt++9GqFIR55KoaD5Q0f6mrf9GrbpBV01tvnEkWGqapwrprwA=="
+    "integrity" : "sha512:k2uv8VYVBR4V/GCXA9ehfd3tAPjMeJb9qbYRffKODkPbDTDEw4uXCNOe29vn8yutapQZgivx2s82g11rUQQbmg=="
   }, {
     "groupId" : "org.apache.maven.reporting",
     "artifactId" : "maven-reporting-impl",
@@ -443,67 +443,67 @@
   }, {
     "groupId" : "org.apache.maven.resolver",
     "artifactId" : "maven-resolver-api",
-    "version" : "2.0.24",
+    "version" : "2.0.26",
     "scope" : "provided",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:pX5e2tTcFu9ImZwQ9Z+tqZ2krSbiWwcTdnNrLF08R/CB2s52d63kvkGsTdE2xewpYYONNNIzEau5Ssr6z4qzEw=="
+    "integrity" : "sha512:oMiGClZnQo+bRnAgLaa6HA3TACrBuTeVMnZKqKd4c/HuVDlPvAH9F8TXUtVUOnlFHCocsmxZc1bfty3Umdbh4Q=="
   }, {
     "groupId" : "org.apache.maven.resolver",
     "artifactId" : "maven-resolver-connector-basic",
-    "version" : "2.0.24",
+    "version" : "2.0.26",
     "scope" : "provided",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:kKDNurtFBtfymvgPs3GHvEO+U/+uZ7AOenLZy6SBJivl73v25Xz2pXJwXE3aOuUrw8dofnEI/wHYKJdW1kdvxw=="
+    "integrity" : "sha512:3rbf1gLMSDBeGRFfy/2sMfXaLoQP3kdIgfBMWw4rzc7OEff+RE04be3V40lc17U+DyDA32PBNM3SmHj0Am5Ykw=="
   }, {
     "groupId" : "org.apache.maven.resolver",
     "artifactId" : "maven-resolver-impl",
-    "version" : "2.0.24",
+    "version" : "2.0.26",
     "scope" : "provided",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:BI60jYV60gNjmjpsbTOig3iUW5ZjvNB3L0ecGWWnEbSkW32anY4bsjUtjVAmofKE5VWx6FWEGV77mC8Z7ozUuQ=="
+    "integrity" : "sha512:dYcY7gzhECXEz1AD78uOM2Lj7TF2QoQuNbNKnC5p/5AkEsxkGlg2VSMwS9fW7JRCvKl1MsgqCiZeqaiCbOePhw=="
   }, {
     "groupId" : "org.apache.maven.resolver",
     "artifactId" : "maven-resolver-named-locks",
-    "version" : "2.0.24",
+    "version" : "2.0.26",
     "scope" : "provided",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:9YRDd2XE/YzJzPkusd4hfRmwu9T8bs+CtPcBltyuR70maWRHkmJ0spDJB6IxRV6yRAYRriIRsgpcKZtQrc3DTw=="
+    "integrity" : "sha512:NthCDCnabeg7KAnHgxfc6tpQHzgljNtnDXuM7+RBH4fbTFGFK6A5XO7WvIZcMNRx/hUd6DwJKXDeaKz9DVZO/Q=="
   }, {
     "groupId" : "org.apache.maven.resolver",
     "artifactId" : "maven-resolver-spi",
-    "version" : "2.0.24",
+    "version" : "2.0.26",
     "scope" : "provided",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:kaEJlAeQmT0IUIimpPGtRWKDCdRK5UOW/BHOFf5nUcZzFW2atmwxKzGrSoydBy2uTb8qgfqw3f2MBISs4EcA0Q=="
+    "integrity" : "sha512:nkBzD5T46NcAwqjY/+8msb8xXbZiJpWLCHKMi2vFAaGvSTJFljf45VEK9wD+cmlW5htYFHNer/Q4UZQLy3v77A=="
   }, {
     "groupId" : "org.apache.maven.resolver",
     "artifactId" : "maven-resolver-transport-apache",
-    "version" : "2.0.24",
+    "version" : "2.0.26",
     "scope" : "provided",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:erEYtD2uBRobcZKOJAAXr5HeXcj22dG6GEKOwKX+Yh19gyNosIgTd3xRO5JsQtzcT6iwcZ1qOg0NH+CX1f+p+Q=="
+    "integrity" : "sha512:PYb2mR3uy8eV20YrATKJhN5rkADdZjdFpIUVA/rr0Of3dr4+TgN5AqrQ2UQQwVLsHtlAcCmtNB5in3FCHFt+tA=="
   }, {
     "groupId" : "org.apache.maven.resolver",
     "artifactId" : "maven-resolver-transport-file",
-    "version" : "2.0.24",
+    "version" : "2.0.26",
     "scope" : "provided",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:F3VaCVav2DESE4Z1XArXLQkxVe1YmobCAPdW0Zqplej6cifC0YYEj4/GDAQoIuHmWHFcE5jRpOasUTifALN5RQ=="
+    "integrity" : "sha512:3Q4hTCwzHATa6FgSlGDiY3VL1913xy/Tq4GbOAOSFowp2Tb09+Swwdyy5YOvtgrFBZGbc3pGAZpM5K5NndGgjA=="
   }, {
     "groupId" : "org.apache.maven.resolver",
     "artifactId" : "maven-resolver-util",
-    "version" : "2.0.24",
+    "version" : "2.0.26",
     "scope" : "provided",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:88CgHmnusLumMxSQFJ/+JROTtqcoym8ehV3yTQ+TVyvbJp8I4a1SAv3rdYccJftX3hLWAEiPIJuwXT+zx6BkcA=="
+    "integrity" : "sha512:Ka+Y6gc/DmLS8vDgwCjFFkoNEb2QZHDATCkslPSNb4B6/4bfgMzXzPZlynuJP/46pChE7nEZDUfLq1ietJBp8A=="
   }, {
     "groupId" : "org.apache.maven.shared",
     "artifactId" : "maven-shared-utils",
@@ -523,83 +523,83 @@
   }, {
     "groupId" : "org.apache.maven",
     "artifactId" : "maven-artifact",
-    "version" : "3.10.0",
+    "version" : "3.10.2",
     "scope" : "provided",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:y+3H67EI3j6OIqYi6cVEhCMCr3iLmWkOLRjv0H00Hu9bcmRRNXAJq5201nZKAMPn1i1Wvf22IAtu1bYGpxv/Qg=="
+    "integrity" : "sha512:SUt8mFGpjyQF6h/6ZwvDymELa2xnsKYh7qqbh/O2qFvP/uy/IC0uppkgFaUP6onu1tYfDbtWbPFLSUs7lJ1UYA=="
   }, {
     "groupId" : "org.apache.maven",
     "artifactId" : "maven-builder-support",
-    "version" : "3.10.0",
+    "version" : "3.10.2",
     "scope" : "provided",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:MoUQjvNcVfAWasJ7OWgtf81ut9VbnTK+KK6ScbCnZh6gMQe+QrLlduMSF0jBOA7xbfTVy57DxP5MP+ZPfz/pKg=="
+    "integrity" : "sha512:Uzun7DaqHf3fe9TswNx6DxyXmjhsndfHg/nTepyyUrnn/Yg9QCR2e5AYsA4SYX2nGi4sIvcHzixtXFh6qh41Eg=="
   }, {
     "groupId" : "org.apache.maven",
     "artifactId" : "maven-core",
-    "version" : "3.10.0",
+    "version" : "3.10.2",
     "scope" : "provided",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:C3Sd7Uq3LR8kSWAwU4HRLBAwT2MrOUuyYJGuEHICpjnx5pLvCypMYd3TPm3jVpSS5nULpwVPwJvjkIL6zdHGAA=="
+    "integrity" : "sha512:xn7HhuDRXQ7YRCtn57wYoNhHurxrYADNW9fCBybGjTCbs16wjjRi+At3W8QHPZdL2RHzAKlW0xmk8+8yfC+Hdg=="
   }, {
     "groupId" : "org.apache.maven",
     "artifactId" : "maven-model-builder",
-    "version" : "3.10.0",
+    "version" : "3.10.2",
     "scope" : "provided",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:tpuMVbz7PD5C8GljAouratD2Owx8s8jzXQCwuvn7vO7espu1LFLiR/z6LVAZiKU4pGwdP/ppde4aDhFoqx45Yw=="
+    "integrity" : "sha512:LKZIsnlSB0iq/XM69Q7TNqmX5moZiODx/4fvgRdVqhSXXbW0p10eLdVq6R+cx3C0+NlX4xFpXaWxTLj/uarG6w=="
   }, {
     "groupId" : "org.apache.maven",
     "artifactId" : "maven-model",
-    "version" : "3.10.0",
+    "version" : "3.10.2",
     "scope" : "provided",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:coGupjZZuXrPCCevzDgO/UPMsGJf5Gu4d4EBXUt4jnh1sxI7KimEe++TC5NJn0bYYT7l7eFTnk3dIblw1yRrPA=="
+    "integrity" : "sha512:wCT9geQcOdaMtACpwpWFRyNvM4rgs1Lq37Qf/pQnZFkDphuAIiOjeRfh6rauTl69hHjXP9jrdinEC1L9zp4LHw=="
   }, {
     "groupId" : "org.apache.maven",
     "artifactId" : "maven-plugin-api",
-    "version" : "3.10.0",
+    "version" : "3.10.2",
     "scope" : "provided",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:EVHAlBfvKSxDM0OFnbEgC/Axh4mnHVYZiRmM+37YlqUOPi5xjyuqo7VPvwI3r0/AoKdROfJGsbeP1OsiBHq8Jw=="
+    "integrity" : "sha512:nSkYsM7tko/GWdbcjhfFLgnmF7tbGx42hKdg435/tBzK6WcQ7OHK46aMM26ttr7Nd1dybMs+Yht3NikViQw/gw=="
   }, {
     "groupId" : "org.apache.maven",
     "artifactId" : "maven-repository-metadata",
-    "version" : "3.10.0",
+    "version" : "3.10.2",
     "scope" : "provided",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:ItCaQTOPD8QVWgD8ykoROrySZRoowiz5Ujc5DB+rzvalUdf2foZT4vzMNE4rb4q6Btc3VbU0SdoP9HC5rEYn0A=="
+    "integrity" : "sha512:nBG5u09YiMU22dSEJSD4kgcKUb4EVAkq1H5sPIneV8H3OZxsamBl5MsM822OgInVoPRFsy+GYtEnUp902KOOqA=="
   }, {
     "groupId" : "org.apache.maven",
     "artifactId" : "maven-resolver-provider",
-    "version" : "3.10.0",
+    "version" : "3.10.2",
     "scope" : "provided",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:Z8DsyO4Yw2NSwVZNMk8IF31M4XmufhYFovDHlJNVNhHReEsqVfE6+S8LbccDPFNVyeFsJFw3GiU0yx7Zpp7foQ=="
+    "integrity" : "sha512:7fID7TzOYDATUjM4iy8WsYulcwLETbhSZM1IK+ZwNgQpgmgF6uorSARh4AtQyGgM7hrV3a38OUnIoLu4r38f+A=="
   }, {
     "groupId" : "org.apache.maven",
     "artifactId" : "maven-settings-builder",
-    "version" : "3.10.0",
+    "version" : "3.10.2",
     "scope" : "provided",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:nDmaOagpyLg00n7W+5Zux1QVNe7C5R6dp0yEzl63LS9nzM0y+i538sMdc9jbEp+D13iyCRW3jlfwbpNW8XeSQw=="
+    "integrity" : "sha512:YqIYiPNq2IfdFnVE9kUUurz1EV4fx5mMSxQur8UiCM70kjYT9xvsj+O1zEOO65rLV2nFP+XTA+aiQqSgMYqa8Q=="
   }, {
     "groupId" : "org.apache.maven",
     "artifactId" : "maven-settings",
-    "version" : "3.10.0",
+    "version" : "3.10.2",
     "scope" : "provided",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:rtI2MSzd1ITIEqd31CtfDPE0l5VCA5VIl28LAb7R28ugnENOWbxvJrwRDfrGQAPVXVjYYO/YKgM1L1ohWq4jtw=="
+    "integrity" : "sha512:hosOIz0R2w96E88QAcpD4Sfg7YgVZRPX3bolNDwAHdIJeuvhug4UXKvr+1YbeSa7YVRI1uD5I+q1Uns4/Y4WNg=="
   }, {
     "groupId" : "org.apache.velocity.tools",
     "artifactId" : "velocity-tools-generic",
@@ -611,11 +611,11 @@
   }, {
     "groupId" : "org.apache.velocity",
     "artifactId" : "velocity-engine-core",
-    "version" : "2.4.1",
+    "version" : "2.5",
     "scope" : "compile",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:dxUO13XmRL5E2fHq0ZqIDIoCy6GNrpeuxOqPFNsE7nlbzjW9LlMU8uldQMAUQdqVQyc0j5Gt3Ju40MyffAD1YQ=="
+    "integrity" : "sha512:jE+X77r5TPWmc+VF9mNu4f5n0aW71apqSJtPjkUq9nrNt7mxUdDtEIpzhI8YgMCoToXipbzYSKKdwWqHr5uKmA=="
   }, {
     "groupId" : "org.apiguardian",
     "artifactId" : "apiguardian-api",
@@ -627,11 +627,11 @@
   }, {
     "groupId" : "org.checkerframework",
     "artifactId" : "checker-qual",
-    "version" : "4.3.1",
+    "version" : "4.5.0",
     "scope" : "compile",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:kb4GknBsWItU+8PB8YpQeRflQFNhCJYJRFfUyMdoHfSwOOeGdv9iB+Rl1b7QhDVxMVNNmmRH63QsAKFHgQcg0Q=="
+    "integrity" : "sha512:TNb0O2XV2na5RNpodT0zeEEVv/Hgt/A2r1GvezVdXs7Cf5rGEgB8RjDmISlqjCOOgqwzDch5eRWS8hdXHkYPtA=="
   }, {
     "groupId" : "org.codehaus.plexus",
     "artifactId" : "plexus-archiver",
@@ -675,11 +675,11 @@
   }, {
     "groupId" : "org.codehaus.plexus",
     "artifactId" : "plexus-interpolation",
-    "version" : "1.30.0",
+    "version" : "1.30.1",
     "scope" : "compile",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:jQQPDoX20XSHnu7HiUQI2MtewQSKqDWJJ5fSDNX5qMw9Gdq9/AyzdEkLoTY6EilO0DCUWM97eOr9Xx08pKgbcw=="
+    "integrity" : "sha512:MEstqdSNwwmuKt9d33vYgl0lGXIrllAInU73gdeegdPX+mMlngoTQN8XSeOEHk99Y6xfyTM7rKd66F2+4BdR8w=="
   }, {
     "groupId" : "org.codehaus.plexus",
     "artifactId" : "plexus-io",
@@ -691,11 +691,11 @@
   }, {
     "groupId" : "org.codehaus.plexus",
     "artifactId" : "plexus-resources",
-    "version" : "1.4.0",
+    "version" : "1.4.2",
     "scope" : "compile",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:WWZyLHKLqVBq+3Wwbgn+q/T9Bqw2/CKmFPW0ru95bNqAqFYtvkeK+FWfZdKNOFxfupS5e7aGT/CAo4pwiDf9gw=="
+    "integrity" : "sha512:ycbbd5jl6HbAdZt9SKejptSWa7uHDUdCJ8s0j2yqQ4HhYsbumFxT5C8b7/jgz32pSVxx0XqQ3vApOoLAeId51A=="
   }, {
     "groupId" : "org.codehaus.plexus",
     "artifactId" : "plexus-sec-dispatcher",
@@ -715,11 +715,11 @@
   }, {
     "groupId" : "org.codehaus.plexus",
     "artifactId" : "plexus-utils",
-    "version" : "4.1.0",
+    "version" : "4.2.0",
     "scope" : "compile",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:hWEPXG0p5zqgSiV89ffor2ElfTP8Rl61f2OHSh20Lc36HzGhpy37sBKO4xxp2lUDdbt7X0ZVYIwDcDclACz3bA=="
+    "integrity" : "sha512:RM1Rm3uIdo4aqHbq4JH+8A1y2vBxqtTP4MK+0sWTcpw8UUkEZrTw6ySAw6aZE+SL79/mloFUM8A1gpHlqz73+A=="
   }, {
     "groupId" : "org.codehaus.plexus",
     "artifactId" : "plexus-velocity",
@@ -731,19 +731,19 @@
   }, {
     "groupId" : "org.codehaus.plexus",
     "artifactId" : "plexus-xml",
-    "version" : "3.1.0",
+    "version" : "3.1.2",
     "scope" : "compile",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:ZMCO88gwUgnQkckUFnCzJ7/czz1+xyvW8bx9BOdfzyhO/Cc/zq8vNcHTftcfsm2vvCI+37zxoF7ivIn/KW4FTg=="
+    "integrity" : "sha512:XHwLX0RiYMPIyB1L0CYZYvf6WO7PBWy+CZCwrL+lFPrfLE91f4qiH09xzJqqHgBPgAuPdjYivkgU0eZ2GumdmQ=="
   }, {
     "groupId" : "org.commonmark",
     "artifactId" : "commonmark",
-    "version" : "0.30.0",
+    "version" : "0.33.0",
     "scope" : "compile",
     "type" : "jar",
     "optional" : true,
-    "integrity" : "sha512:iEaCCcszwlI30DkgfIdhmEiMsrXZ/+G3eR5NQIVMW/0+Jno/txzPA1KKioO+ubYh/VTEplY9SjqNCWnzGZTSOA=="
+    "integrity" : "sha512:ielvy4EEvcNTzs2oIhjFqrEaFyThEXIomY0ETiIJlqL0j8xE1oPhmg88N3oifRqj5HMnmhlNwhkzgnRKIzUREg=="
   }, {
     "groupId" : "org.dom4j",
     "artifactId" : "dom4j",
@@ -755,19 +755,19 @@
   }, {
     "groupId" : "org.eclipse.sisu",
     "artifactId" : "org.eclipse.sisu.inject",
-    "version" : "1.1.0",
+    "version" : "1.1.2",
     "scope" : "compile",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:D06iGcCVkY9JRPaMqwmP8C8ieNaC5+xkHUIpWVVpkhr8wV0Vsf71uP53gzz6Wi3h/tlHM4uJCnRLgmP3gWvCKw=="
+    "integrity" : "sha512:c664diY3JcyrLvijrs1Jl7EvXT3J9eEDwtyKixzvBiOzbIIARhXbTBAC0xm4WaBRDAuG3wk23Y5otZLl43wUEQ=="
   }, {
     "groupId" : "org.eclipse.sisu",
     "artifactId" : "org.eclipse.sisu.plexus",
-    "version" : "1.1.0",
+    "version" : "1.1.2",
     "scope" : "compile",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:CeSnkY8QtJk9AhKy8qPGtgrAFp9F3ULZdChelifm33NGoXnxUL7Vc+iN47bSHOyfwQ1yT5WSCtexyrNMZ0RuyQ=="
+    "integrity" : "sha512:rHF9ji2LuUURL23NGYnxZH0MiLPmDjNRvVIs1qr4Gf2FYkXDVqCNqFiLWG5PjNcH02IUATi+Dp6D0/rzLkiiQA=="
   }, {
     "groupId" : "org.gaul",
     "artifactId" : "modernizer-maven-annotations",
@@ -795,11 +795,11 @@
   }, {
     "groupId" : "org.javassist",
     "artifactId" : "javassist",
-    "version" : "3.31.0-GA",
+    "version" : "3.33.0-GA",
     "scope" : "test",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:GlzrgRIsCrQvjMq2SuSI5pPJgr0YwfxRLi5Mazh+VKuuHiBqdhg9XmwoZCYGn9RLjB53trJ7+lBBJDG1ejEDYQ=="
+    "integrity" : "sha512:yiLunsyxDMYcL4P+M2+BTKlHMIHcdWItsgVBvg1wHh8cPZM8pDRpzqlT/2bjcxtJI/NUKjui46I30G7EdoRUbw=="
   }, {
     "groupId" : "org.jspecify",
     "artifactId" : "jspecify",
@@ -867,19 +867,19 @@
   }, {
     "groupId" : "org.mockito",
     "artifactId" : "mockito-junit-jupiter",
-    "version" : "5.23.0",
+    "version" : "5.24.0",
     "scope" : "test",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:90mDci/+QO5MacoNk4c6KTNfZhnR5TasQLu1IqTUiPy0Vq7mbxzeoXTEPjZDkWKORmvv1qlnkQ0oa2CNs8Hmcg=="
+    "integrity" : "sha512:wCeLEi22VQQZE/wv21ggZvLg8bj7ZLDJS8AjEN8IfvX5VtocPokCeeQF5aT49jT3qJ8z2WRlfepjpKIp4LKn1g=="
   }, {
     "groupId" : "org.objenesis",
     "artifactId" : "objenesis",
-    "version" : "3.5",
+    "version" : "3.6",
     "scope" : "test",
     "type" : "jar",
     "optional" : false,
-    "integrity" : "sha512:dYf6vh3UpjnoaeRHigl2ZdNGht6MHsV5Q1al68J1Af2tQqNl4PAAvfMLCw9z1sAlIzRvxs+5EJI55bL3h26YHg=="
+    "integrity" : "sha512:eQL6Gz/FIsLdHlVB9nC5at4+TLXJT/CuiUauDDT2MN7rd0HTZLKXGbNA3X05ZZhwJMmWYyQLKCCwJYkjOkQeOw=="
   }, {
     "groupId" : "org.opentest4j",
     "artifactId" : "opentest4j",
