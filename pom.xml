@@ -183,7 +183,7 @@
         <gson.version>2.15.0</gson.version>
         <inject.version>1</inject.version>
         <io.version>2.22.0</io.version>
-        <jaxen.version>2.0.6</jaxen.version>
+        <jaxen.version>2.1.0</jaxen.version>
         <lang3.version>3.22.0</lang3.version>
         <logging.version>1.4.0</logging.version>
         <saxon.he.version>12.10</saxon.he.version>
