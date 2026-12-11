@@ -137,6 +137,23 @@ mvn site
 mvn site
 +-----+
 
+** Filtering generated sources
+
+  With <<<addSourceDirs>>> enabled, SpotBugs uses the source roots registered
+  in the current Maven session. If a generator registers a source root during
+  <<<generate-sources>>>, that registration is not carried over to a separate
+  invocation of <<<spotbugs:check>>>. The generated source and class files
+  may still be on disk, but a <<<Source>>> filter that matches their directory
+  can stop matching because the source root is missing from <<<-sourcepath>>>.
+
+  Run the lifecycle phase that registers the generated source root and the
+  SpotBugs goal in the same Maven invocation. For example, if the root is
+  registered during <<<generate-sources>>> and you are checking main classes:
+
++-----+
+mvn compile spotbugs:check
++-----+
+
 * Specifying which bug detectors to run
 
   The <<<visitors>>> option specifies a comma-separated list of bug detectors which
