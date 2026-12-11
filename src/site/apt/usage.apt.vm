@@ -147,12 +147,15 @@ mvn site
   can stop matching because the source root is missing from <<<-sourcepath>>>.
 
   Run the lifecycle phase that registers the generated source root and the
-  SpotBugs goal in the same Maven invocation. For example, if the root is
-  registered during <<<generate-sources>>> and you are checking main classes:
+  SpotBugs goal in the same Maven invocation. If the root is registered during
+  <<<generate-sources>>> and the main classes are already compiled and up to
+  date, this restores the source root without recompiling:
 
 +-----+
-mvn compile spotbugs:check
+mvn generate-sources spotbugs:check
 +-----+
+
+  If the classes are missing or out of date, compile them before checking.
 
 * Specifying which bug detectors to run
 
