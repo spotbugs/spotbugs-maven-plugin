@@ -113,6 +113,14 @@ final class ResourceHelper {
 
         // Copying resource from classpath to a file
         try {
+            // The resource search path can include the output directory.
+            if (Files.exists(outputResourcePath)) {
+                File source = resourceManager.getResource(name).getFile()
+                if (source != null && Files.isSameFile(source.toPath(), outputResourcePath)) {
+                    return outputResourcePath
+                }
+            }
+
             createParentDirectories(outputResourcePath)
 
             resourceManager.getResourceAsInputStream(name).withCloseable { InputStream is ->
