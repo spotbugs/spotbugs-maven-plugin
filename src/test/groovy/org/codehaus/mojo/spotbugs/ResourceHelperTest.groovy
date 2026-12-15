@@ -12,6 +12,7 @@ import java.nio.file.StandardOpenOption
 import org.codehaus.mojo.spotbugs.ResourceHelper
 import org.codehaus.mojo.spotbugs.SpotBugsInfo
 import org.codehaus.plexus.resource.ResourceManager
+import org.codehaus.plexus.resource.loader.FileResourceLoader
 import org.apache.maven.plugin.logging.Log
 
 import spock.lang.Specification
@@ -73,6 +74,27 @@ class ResourceHelperTest extends Specification {
         cleanup:
         result?.delete()
         Files.deleteIfExists(outputDirectory)
+    }
+
+    void 'getResourceFile preserves a resource resolved to the output file'() {
+        given:
+        Path outputDirectory = Files.createTempDirectory('ResourceHelperTest-resolved-output')
+        String name = outputDirectory.fileName.toString() + '.xml'
+        Path existingFile = Files.writeString(outputDirectory.resolve(name), '<FindBugsFilter/>')
+        FileResourceLoader loader = new FileResourceLoader()
+        loader.addSearchPath(outputDirectory.toString())
+        ResourceManager resourceManager = Mock(ResourceManager) {
+            getResource(_) >> { String resource -> loader.getResource(resource) }
+            getResourceAsInputStream(_) >> { String resource -> loader.getResource(resource).getInputStream() }
+        }
+        ResourceHelper helper = new ResourceHelper(Mock(Log), outputDirectory.toFile(), resourceManager)
+
+        expect:
+        helper.getResourceFile(name).toPath() == existingFile
+        Files.readString(existingFile) == '<FindBugsFilter/>'
+
+        cleanup:
+        outputDirectory.toFile().deleteDir()
     }
 
     void 'getResourceFile sanitizes special characters in path components'() {
