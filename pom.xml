@@ -146,9 +146,9 @@
         <resolver.version>2.0.27</resolver.version>
 
         <plexusComponentAnnotationsVersion>2.2.0</plexusComponentAnnotationsVersion>
-        <plexusUtilsVersion>4.2.0</plexusUtilsVersion>
         <plexusVelocityVersion>2.4.0</plexusVelocityVersion>
         <plexusResourcesVersion>1.5.0</plexusResourcesVersion>
+        <plexusUtilsVersion>4.3.0</plexusUtilsVersion>
         <plexusXmlVersion>3.1.2</plexusXmlVersion>
 
         <download-plugin.version>2.2.0</download-plugin.version>
