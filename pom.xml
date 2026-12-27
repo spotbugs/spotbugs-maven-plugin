@@ -137,8 +137,8 @@
 
         <mavenSharedUtilsVersion>3.5.0</mavenSharedUtilsVersion>
         <mavenReportingApiVersion>4.1.0</mavenReportingApiVersion>
-        <mavenReportingVersion>4.0.0</mavenReportingVersion>
         <mavenVersion>3.10.2</mavenVersion>
+        <mavenReportingVersion>4.1.0</mavenReportingVersion>
 
         <!-- Maven minimum version -->
         <maven.min-version>3.10.3</maven.min-version>
