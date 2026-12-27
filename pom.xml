@@ -133,7 +133,7 @@
         <javaparserVersion>3.28.2</javaparserVersion>
 
         <doxiaVersion>2.2.0</doxiaVersion>
-        <doxiaSiteToolsVersion>2.1.0</doxiaSiteToolsVersion>
+        <doxiaSiteToolsVersion>2.2.0</doxiaSiteToolsVersion>
 
         <mavenSharedUtilsVersion>3.5.0</mavenSharedUtilsVersion>
         <mavenReportingApiVersion>4.1.0</mavenReportingApiVersion>
