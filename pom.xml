@@ -171,7 +171,7 @@
         <!-- Used by Integration tests -->
         <findsecbugs.version>1.14.0</findsecbugs.version>
         <servletApiVersion>6.1.0</servletApiVersion>
-        <sb-contrib.version>7.6.10</sb-contrib.version>
+        <sb-contrib.version>7.7.4</sb-contrib.version>
 
         <!-- Targeted patches -->
         <asm.version>9.11.1</asm.version>
