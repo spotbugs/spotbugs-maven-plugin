@@ -13,16 +13,96 @@ import java.util.jar.JarOutputStream
 
 import org.apache.maven.artifact.Artifact
 import org.apache.maven.execution.MavenSession
+import org.apache.maven.plugin.MojoExecutionException
 import org.apache.maven.plugin.logging.Log
+import org.apache.maven.project.MavenProject
 import org.codehaus.plexus.resource.ResourceManager
 import org.eclipse.aether.RepositorySystem
+import org.eclipse.aether.RepositorySystemSession
+import org.eclipse.aether.repository.RemoteRepository
+import org.eclipse.aether.resolution.ArtifactRequest
+import org.eclipse.aether.resolution.ArtifactResult
 
 import spock.lang.Specification
+import spock.lang.TempDir
 
 /**
  * The Class SpotBugsPluginsTraitTest.
  */
 class SpotBugsPluginsTraitTest extends Specification {
+
+    void 'resolves classified detectors from project repositories and avoids duplicates from dependencies'(@TempDir File dir) {
+        given:
+        File detector = new File(dir, 'rules-1.0-extra.jar')
+        new JarOutputStream(detector.newOutputStream()).withCloseable { jar ->
+            jar.putNextEntry(new JarEntry('findbugs.xml'))
+            jar.write('<FindbugsPlugin/>'.bytes)
+        }
+        Artifact dependency = Stub(Artifact) {
+            getGroupId() >> 'example'
+            getFile() >> detector
+        }
+        RemoteRepository remote = new RemoteRepository.Builder('local', 'default', dir.toURI().toString()).build()
+        MavenProject project = Stub(MavenProject) { getRemoteProjectRepositories() >> [remote] }
+        RepositorySystemSession repoSession = Stub(RepositorySystemSession)
+        MavenSession session = Stub(MavenSession) {
+            getCurrentProject() >> project
+            getRepositorySession() >> repoSession
+        }
+        RepositorySystem resolver = Mock()
+        Log log = Stub(Log) { isDebugEnabled() >> debugEnabled }
+        def impl = new SpotBugsPluginsTraitImpl('Default', log, Stub(ResourceManager), resolver, session)
+        impl.spotbugsXmlOutputDirectory = dir
+        impl.plugins = [new PluginArtifact(groupId: 'example', artifactId: 'rules', version: '1.0', classifier: 'extra')]
+        impl.pluginArtifacts = [dependency]
+
+        when:
+        String pluginPath = impl.getSpotbugsPlugins()
+
+        then:
+        1 * resolver.resolveArtifact(repoSession, _ as ArtifactRequest) >> { ignored, ArtifactRequest request ->
+            assert request.artifact.toString() == 'example:rules:jar:extra:1.0'
+            assert request.repositories == [remote]
+            new ArtifactResult(request).setArtifact(request.artifact.setFile(detector))
+        }
+        pluginPath == new File(dir, 'spotbugs/' + detector.name).absolutePath
+        new File(pluginPath).bytes == detector.bytes
+
+        where:
+        debugEnabled << [false, true]
+    }
+
+    void 'rejects non-jar entries in the detector list before copying them'(@TempDir File dir) {
+        given:
+        def impl = new SpotBugsPluginsTraitImpl('Default', Stub(Log), Stub(ResourceManager),
+            Stub(RepositorySystem), Stub(MavenSession))
+        impl.spotbugsXmlOutputDirectory = dir
+        impl.pluginList = '  filter.xml  '
+
+        when:
+        impl.getSpotbugsPlugins()
+
+        then:
+        def error = thrown(MojoExecutionException)
+        error.message == 'Plugin File is not a Jar file: filter.xml'
+        !new File(dir, 'spotbugs/filter.xml').exists()
+    }
+
+    void 'documentation lookup ignores missing jars, empty paths and patterns without a type'(@TempDir File dir) {
+        given:
+        File detector = new File(dir, 'custom.jar')
+        new JarOutputStream(detector.newOutputStream()).withCloseable { jar ->
+            jar.putNextEntry(new JarEntry('findbugs.xml'))
+            jar.write('<FindbugsPlugin pluginid="custom"><BugPattern/><BugPattern type="RULE"/></FindbugsPlugin>'.bytes)
+        }
+        def impl = new SpotBugsPluginsTraitImpl('Default', Stub(Log), Stub(ResourceManager),
+            Stub(RepositorySystem), Stub(MavenSession))
+        impl.pluginList = "${new File(dir, 'missing.jar')}, , ${detector}"
+        impl.pluginArtifacts = [Stub(Artifact) { getFile() >> null }]
+
+        expect:
+        impl.buildBugTypeUrlMap([custom: 'https://example.org/{type}']) == [RULE: 'https://example.org/RULE']
+    }
 
     void "getEffortParameter returns correct effort string"() {
         given:

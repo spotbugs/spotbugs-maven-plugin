@@ -113,7 +113,7 @@
         <!-- Reproducible Builds: override timestamp value from parent -->
         <project.build.outputTimestamp>1791778497</project.build.outputTimestamp>
 
-        <jacoco.minimum.coverage>0.63</jacoco.minimum.coverage>
+        <jacoco.minimum.coverage>0.80</jacoco.minimum.coverage>
 
         <!-- Override spotbugs to this version from base-parent -->
         <spotbugs.version>4.10.5</spotbugs.version>

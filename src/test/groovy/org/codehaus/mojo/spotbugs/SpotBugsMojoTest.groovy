@@ -6,6 +6,9 @@
  */
 package org.codehaus.mojo.spotbugs
 
+import groovy.json.JsonSlurper
+import groovy.xml.XmlSlurper
+
 import java.lang.reflect.Field
 import java.lang.reflect.Method
 import java.util.jar.JarEntry
@@ -22,6 +25,9 @@ import org.apache.maven.plugin.AbstractMojo
 import org.apache.maven.plugin.MojoExecution
 import org.apache.maven.plugin.logging.Log
 import org.apache.maven.project.MavenProject
+import org.codehaus.plexus.resource.DefaultResourceManager
+import org.codehaus.plexus.resource.loader.FileResourceLoader
+import org.codehaus.plexus.resource.loader.URLResourceLoader
 
 import spock.lang.Specification
 import spock.lang.TempDir
@@ -107,7 +113,7 @@ class SpotBugsMojoTest extends Specification {
         result == false
     }
 
-    void 'containsJdkClasses returns false for a non-jar path'() {
+    void 'containsJdkClasses returns false for a directory or a missing jar'() {
         given:
         SpotBugsMojo mojo = new SpotBugsMojo()
         mojo.log = Mock(Log)
@@ -118,10 +124,12 @@ class SpotBugsMojoTest extends Specification {
         when:
         Method method = SpotBugsMojo.class.getDeclaredMethod('containsJdkClasses', String.class)
         method.setAccessible(true)
-        boolean result = method.invoke(mojo, classesDir.absolutePath)
+        boolean directory = method.invoke(mojo, classesDir.absolutePath)
+        boolean missingJar = method.invoke(mojo, new File(classesDir, 'missing.jar').absolutePath)
 
         then:
-        result == false
+        !directory
+        !missingJar
     }
 
     // -------------------------------------------------------------------------
@@ -219,39 +227,28 @@ class SpotBugsMojoTest extends Specification {
         1 * log.warn(CANNOT_GEN_BUT_MUST_GEN_REPORT_GAP_WARN_MSG)
     }
 
-    void 'canGenerateReport returns true when noClassOk=true and class directory exists'() {
+    void 'site report eligibility for empty #directory with noClassOk=#allowEmpty and skipEmptyReport=#skipEmpty'() {
         given:
-        Log log = Mock(Log)
-        File classesDir = new File(tempDir, 'empty-classes')
-        classesDir.mkdirs()
-        File xmlOutputDir = new File(tempDir, 'xmloutput')
-        xmlOutputDir.mkdirs()
+        SpotBugsMojo mojo = buildMinimalMojoForArgs(tempDir)
+        mojo.log = Stub(Log) { isDebugEnabled() >> true }
+        mojo.session.request >> Stub(MavenExecutionRequest) { getGoals() >> ['site'] }
+        mojo.classFilesDirectory = new File(tempDir, 'classes')
+        mojo.testClassFilesDirectory = new File(tempDir, 'test-classes')
+        new File(tempDir, directory).mkdirs()
+        mojo.includeTests = true
+        mojo.noClassOk = allowEmpty
+        mojo.skipEmptyReport = skipEmpty
+        mojo.outputSpotbugsFile = new File(tempDir, 'spotbugsXml.xml')
 
-        SpotBugsMojo mojo = new SpotBugsMojo()
-        mojo.log = log
-        mojo.classFilesDirectory = classesDir
-        mojo.testClassFilesDirectory = new File(tempDir, 'nonexistent-tests')
-        mojo.spotbugsXmlOutputDirectory = xmlOutputDir
-        mojo.spotbugsXmlOutputFilename = 'spotbugsXml.xml'
-        mojo.noClassOk = true
-        // outputSpotbugsFile is pre-set so executeSpotbugs is not called
-        mojo.outputSpotbugsFile = new File(xmlOutputDir, 'spotbugsXml.xml')
+        expect:
+        mojo.canGenerateReport() == expected
 
-        when:
-        // canGenerateReport will return true but then call generateXDoc (for non-site lifecycle)
-        // which requires further infrastructure; we're testing the logic up to that point
-        // by catching any exception from the site/report generation phase
-        boolean result
-        try {
-            result = mojo.canGenerateReport()
-        } catch (Exception ignored) {
-            // generateXDoc may fail in a test context without the full Maven infrastructure;
-            // the important assertion is that canGenerate was true (reaching this branch)
-            result = true
-        }
-
-        then:
-        result
+        where:
+        directory      | allowEmpty | skipEmpty | expected
+        'classes'      | true       | false     | true
+        'classes'      | true       | true      | false
+        'test-classes' | true       | false     | true
+        'test-classes' | false      | true      | false
     }
 
     void 'canGenerateReport returns false when class directory is empty and noClassOk=false and includeTests=true but test dir empty'() {
@@ -279,12 +276,12 @@ class SpotBugsMojoTest extends Specification {
         1 * log.warn(CANNOT_GEN_BUT_MUST_GEN_REPORT_GAP_WARN_MSG)
     }
 
-    void 'canGenerateReport with nested=true and JAR covers nested file detection'() {
+    void 'canGenerateReport finds nested #archive archives only when enabled'() {
         given:
         Log log = Mock(Log) { isDebugEnabled() >> false }
         File classesDir = new File(tempDir, 'classes-nested')
         classesDir.mkdirs()
-        File jarFile = new File(classesDir, 'lib.jar')
+        File jarFile = new File(classesDir, archive)
         new JarOutputStream(new FileOutputStream(jarFile)).withCloseable { jos ->
             jos.putNextEntry(new JarEntry('com/example/Foo.class'))
             jos.write([0xCA, 0xFE, 0xBA, 0xBE] as byte[])
@@ -308,7 +305,7 @@ class SpotBugsMojoTest extends Specification {
         mojo.testClassFilesDirectory = new File(tempDir, 'nonexistent-tests')
         mojo.spotbugsXmlOutputDirectory = xmlOutputDir
         mojo.spotbugsXmlOutputFilename = 'spotbugsXml.xml'
-        mojo.nested = true
+        mojo.nested = scanArchives
         mojo.noClassOk = false
         // Pre-set outputSpotbugsFile so executeSpotbugs is not called
         mojo.outputSpotbugsFile = new File(xmlOutputDir, 'nonexistent-spotbugsXml.xml')
@@ -317,8 +314,13 @@ class SpotBugsMojoTest extends Specification {
         boolean result = mojo.canGenerateReport()
 
         then:
-        // canGenerate=true (JAR found), outputSpotbugsFile pre-set, isSiteLifecycle=true → return true
-        result
+        result == scanArchives
+
+        where:
+        archive   | scanArchives
+        'lib.jar' | true
+        'lib.zip' | true
+        'lib.zip' | false
     }
 
     void 'canGenerateReport covers site lifecycle detection via session goals'() {
@@ -346,78 +348,6 @@ class SpotBugsMojoTest extends Specification {
         // classFilesDirectory doesn't exist → canGenerate=false → logs warning
         !result
         1 * log.warn(CANNOT_GEN_BUT_MUST_GEN_REPORT_GAP_WARN_MSG)
-    }
-
-    void 'canGenerateReport returns true when noClassOk=true and class directory exists and skipEmptyReport is false'() {
-        given:
-        Log log = Mock(Log)
-        File classesDir = new File(tempDir, 'empty-classes')
-        classesDir.mkdirs()
-        File xmlOutputDir = new File(tempDir, 'xmloutput')
-        xmlOutputDir.mkdirs()
-
-        SpotBugsMojo mojo = new SpotBugsMojo()
-        mojo.log = log
-        mojo.skipEmptyReport = false
-        mojo.classFilesDirectory = classesDir
-        mojo.testClassFilesDirectory = new File(tempDir, 'nonexistent-tests')
-        mojo.spotbugsXmlOutputDirectory = xmlOutputDir
-        mojo.spotbugsXmlOutputFilename = 'spotbugsXml.xml'
-        mojo.noClassOk = true
-        // outputSpotbugsFile is pre-set so executeSpotbugs is not called
-        mojo.outputSpotbugsFile = new File(xmlOutputDir, 'spotbugsXml.xml')
-
-        when:
-        // canGenerateReport will return true but then call generateXDoc (for non-site lifecycle)
-        // which requires further infrastructure; we're testing the logic up to that point
-        // by catching any exception from the site/report generation phase
-        boolean result
-        try {
-            result = mojo.canGenerateReport()
-        } catch (Exception ignored) {
-            // generateXDoc may fail in a test context without the full Maven infrastructure;
-            // the important assertion is that canGenerate was true (reaching this branch)
-            result = true
-        }
-
-        then:
-        result
-    }
-
-    void 'canGenerateReport returns false when noClassOk=true and class directory exists and skipEmptyReport is true'() {
-        given:
-        Log log = Mock(Log)
-        File classesDir = new File(tempDir, 'empty-classes')
-        classesDir.mkdirs()
-        File xmlOutputDir = new File(tempDir, 'xmloutput')
-        xmlOutputDir.mkdirs()
-
-        SpotBugsMojo mojo = new SpotBugsMojo()
-        mojo.log = log
-        mojo.skipEmptyReport = true
-        mojo.classFilesDirectory = classesDir
-        mojo.testClassFilesDirectory = new File(tempDir, 'nonexistent-tests')
-        mojo.spotbugsXmlOutputDirectory = xmlOutputDir
-        mojo.spotbugsXmlOutputFilename = 'spotbugsXml.xml'
-        mojo.noClassOk = true
-        // outputSpotbugsFile is pre-set so executeSpotbugs is not called
-        mojo.outputSpotbugsFile = new File(xmlOutputDir, 'spotbugsXml.xml')
-
-        when:
-        // canGenerateReport will return true but then call generateXDoc (for non-site lifecycle)
-        // which requires further infrastructure; we're testing the logic up to that point
-        // by catching any exception from the site/report generation phase
-        boolean result
-        try {
-            result = mojo.canGenerateReport()
-        } catch (Exception ignored) {
-            // generateXDoc may fail in a test context without the full Maven infrastructure;
-            // the important assertion is that canGenerate was true (reaching this branch)
-            result = true
-        }
-
-        then:
-        !result
     }
 
     // -------------------------------------------------------------------------
@@ -806,16 +736,78 @@ class SpotBugsMojoTest extends Specification {
         args.contains(testClassesDir.absolutePath)
     }
 
-    void 'getSpotbugsArgs includes addSourceDirs args when addSourceDirs=true'() {
+    void 'getSpotbugsArgs copies #option filters and preserves the order of both configuration forms'() {
+        given:
+        SpotBugsMojo mojo = buildMinimalMojoForArgs(tempDir)
+        List<File> filters = ['one.xml', 'two.xml', 'three.xml'].collect { String name ->
+            File file = new File(tempDir, name)
+            file.text = "<FindBugsFilter><!-- ${name} --></FindBugsFilter>"
+            file
+        }
+        mojo."${property}" = filters[0].absolutePath + ', ' + filters[1].absolutePath
+        mojo."${property}s" = [filters[2].absolutePath]
+
+        when:
+        List<String> args = invokeGetSpotbugsArgs(mojo, null, new File(tempDir, 'result.xml'), null, null)
+        List<File> copies = args.findIndexValues { it == option }.collect { index ->
+            new File(args[index.intValue() + 1])
+        }
+
+        then:
+        copies == filters.collect { new File(mojo.spotbugsXmlOutputDirectory, it.name) }
+        copies*.text == filters*.text
+
+        where:
+        property            | option
+        'includeFilterFile' | '-include'
+        'excludeFilterFile' | '-exclude'
+        'excludeBugsFile'   | '-excludeBugs'
+    }
+
+    void 'getSpotbugsArgs expands onlyAnalyze files alongside literal class names'() {
+        given:
+        SpotBugsMojo mojo = buildMinimalMojoForArgs(tempDir)
+        File classes = new File(tempDir, 'analysis scope.txt')
+        classes.text = 'example.One\nexample.Two\n'
+        mojo.onlyAnalyze = "example.First,file:${classes.absolutePath},example.Last"
+
+        when:
+        List<String> args = invokeGetSpotbugsArgs(mojo, null, new File(tempDir, 'result.xml'), null, null)
+
+        then:
+        args[args.indexOf('-onlyAnalyze') + 1] == 'example.First,example.One,example.Two,example.Last'
+    }
+
+    void 'getSpotbugsArgs passes staged preferences and detector paths to the engine'() {
+        given:
+        SpotBugsMojo mojo = buildMinimalMojoForArgs(tempDir)
+        mojo.log = Stub(Log) { isDebugEnabled() >> true }
+        File prefs = new File(tempDir, 'settings.prefs')
+        prefs.text = 'effort=max'
+        File detector = new File(tempDir, 'custom.jar')
+        detector.createNewFile()
+        mojo.userPrefs = prefs.absolutePath
+        mojo.pluginList = detector.absolutePath
+
+        when:
+        List<String> args = invokeGetSpotbugsArgs(mojo, null, new File(tempDir, 'result.xml'), null, null)
+
+        then:
+        args[args.indexOf('-userPrefs') + 1] == new File(mojo.spotbugsXmlOutputDirectory, prefs.name).absolutePath
+        args[args.indexOf('-pluginList') + 1] == new File(mojo.spotbugsXmlOutputDirectory, 'spotbugs/custom.jar').absolutePath
+    }
+
+    void 'getSpotbugsArgs adds test sources to the source path only when requested'() {
         given:
         File classesDir = new File(tempDir, 'classes')
         classesDir.mkdirs()
         String srcRoot = new File(tempDir, 'src/main/java').absolutePath
+        String testRoot = new File(tempDir, 'src/test/java').absolutePath
 
         MavenProject project = Mock(MavenProject) {
             getName() >> 'test-project'
             getCompileSourceRoots() >> [srcRoot]
-            getTestCompileSourceRoots() >> []
+            getTestCompileSourceRoots() >> [testRoot]
         }
         MavenSession session = Mock(MavenSession) {
             getCurrentProject() >> project
@@ -824,6 +816,7 @@ class SpotBugsMojoTest extends Specification {
         SpotBugsMojo mojo = buildMinimalMojoForArgs(tempDir)
         mojo.classFilesDirectory = classesDir
         mojo.addSourceDirs = true
+        mojo.includeTests = analyzeTests
         mojo.session = session
         // Override the project field via reflection so getSpotbugsArgs can call project.name
         setField(mojo, 'project', project)
@@ -835,7 +828,10 @@ class SpotBugsMojoTest extends Specification {
             new File(tempDir, 'x.json'), null)
 
         then:
-        args.contains('-sourcepath')
+        args[args.indexOf('-sourcepath') + 1] == (analyzeTests ? srcRoot + File.pathSeparator + testRoot : srcRoot)
+
+        where:
+        analyzeTests << [false, true]
     }
 
     void 'getSpotbugsArgs uses -high threshold parameter'() {
@@ -940,6 +936,20 @@ class SpotBugsMojoTest extends Specification {
         result == null
     }
 
+    void 'no auxiliary classpath is written if all entries are being analyzed'() {
+        given:
+        SpotBugsMojo mojo = buildMinimalMojoForArgs(tempDir)
+        mojo.classFilesDirectory.mkdirs()
+        String classes = mojo.classFilesDirectory.absolutePath
+        MavenProject project = mojo.session.currentProject
+        project.getCompileClasspathElements() >> [classes]
+        project.getBuild() >> new org.apache.maven.model.Build(outputDirectory: classes, directory: tempDir.absolutePath)
+
+        expect:
+        mojo.createSpotbugsAuxClasspathFile() == null
+        !tempDir.list().any { it.startsWith('spotbugsAuxClasspath') }
+    }
+
     void 'createSpotbugsAuxClasspathFile creates file with filtered classpath'() {
         given:
         File classesDir = new File(tempDir, 'classes')
@@ -1042,6 +1052,10 @@ class SpotBugsMojoTest extends Specification {
         // Create a regular dep jar
         File regularJar = new File(tempDir, 'regular.jar')
         new java.util.jar.JarOutputStream(new FileOutputStream(regularJar)).withCloseable { jos ->
+            jos.putNextEntry(new JarEntry('java/'))
+            jos.closeEntry()
+            jos.putNextEntry(new JarEntry('java/readme.txt'))
+            jos.closeEntry()
             jos.putNextEntry(new JarEntry('com/example/SomeClass.class'))
             jos.write([0xCA, 0xFE, 0xBA, 0xBE] as byte[])
             jos.closeEntry()
@@ -1060,7 +1074,7 @@ class SpotBugsMojoTest extends Specification {
         }
 
         SpotBugsMojo mojo = new SpotBugsMojo()
-        mojo.log = Mock(Log) { isDebugEnabled() >> false }
+        mojo.log = Mock(Log) { isDebugEnabled() >> true }
         mojo.classFilesDirectory = classesDir
         mojo.testClassFilesDirectory = new File(tempDir, 'test-classes')
         mojo.includeTests = false
@@ -1078,7 +1092,8 @@ class SpotBugsMojoTest extends Specification {
         // JDK-style jar must be excluded
         !result.text.contains(jdkStyleJar.absolutePath)
         // Regular jar must be present
-        result.text.contains(regularJar.absolutePath)
+        result.readLines() == [regularJar.absolutePath]
+        1 * mojo.log.debug({ it.toString().contains('Excluding from auxClasspath') && it.toString().contains(jdkStyleJar.name) })
 
         cleanup:
         result?.delete()
@@ -1145,44 +1160,67 @@ class SpotBugsMojoTest extends Specification {
     // executeSpotbugs() – forks and runs the real SpotBugs engine
     // -------------------------------------------------------------------------
     //
-    // These tests invoke the private executeSpotbugs(File) via reflection. Some tests
+    // These tests exercise executeSpotbugs(File) via canGenerateReport or reflection. Some tests
     // use the real test classpath (SpotBugs core is a compile dependency of this module)
     // to exercise a genuine successful analysis/toolchain/timeout run, while others use an
     // empty classpath to deterministically and quickly trigger the failure / noClassOk /
     // debug-retention branches without depending on a real SpotBugs execution succeeding.
 
-    void 'executeSpotbugs runs a real SpotBugs analysis and writes xml output with bug count'() {
+    void 'site analysis runs once and reuses the XML report on subsequent checks'() {
         given:
         File classesDir = compileBuggyClass(tempDir)
         SpotBugsMojo mojo = buildExecuteSpotbugsMojo(tempDir, classesDir, realClasspathArtifacts())
+        mojo.session.request >> Stub(MavenExecutionRequest) { getGoals() >> ['site'] }
+        mojo.spotbugsXmlOutputFilename = 'spotbugsXml.xml'
         File outputFile = new File(tempDir, 'spotbugsXml.xml')
 
         when:
-        invokeExecuteSpotbugs(mojo, outputFile)
+        boolean eligible = mojo.canGenerateReport()
 
         then:
-        outputFile.exists()
+        eligible
+        mojo.outputSpotbugsFile == outputFile
         outputFile.text.contains('BugInstance')
         mojo.bugCount >= 1
         mojo.errorCount == 0
+
+        when:
+        String original = outputFile.text
+        mojo.pluginArtifacts = []
+
+        then:
+        mojo.canGenerateReport()
+        outputFile.text == original
     }
 
-    void 'executeSpotbugs writes html and sarif temp output when both are enabled'() {
+    void 'executeSpotbugs writes HTML and project-relative SARIF paths for test sources'() {
         given:
         File classesDir = compileBuggyClass(tempDir)
         SpotBugsMojo mojo = buildExecuteSpotbugsMojo(tempDir, classesDir, realClasspathArtifacts())
         mojo.htmlOutput = true
         mojo.sarifOutput = true
+        mojo.sarifFullPath = true
+        mojo.log = Stub(Log) { isDebugEnabled() >> true }
+        mojo.includeTests = true
+        mojo.testClassFilesDirectory = classesDir
+        mojo.classFilesDirectory = new File(tempDir, 'missing-main')
         mojo.sarifOutputDirectory = tempDir
         mojo.sarifOutputFilename = 'spotbugsSarif.json'
         File outputFile = new File(tempDir, 'spotbugsXml.xml')
+        outputFile.text = 'stale results'
 
         when:
         invokeExecuteSpotbugs(mojo, outputFile)
 
         then:
-        outputFile.exists()
-        new File(tempDir, 'spotbugsSarif.json').exists()
+        new File(tempDir, 'spotbugs.html').text.contains('Buggy')
+        def result = new XmlSlurper().parse(outputFile)
+        result.Project.SrcDir*.text().contains(new File(tempDir, 'src').absolutePath)
+        def sarif = new JsonSlurper().parse(new File(tempDir, 'spotbugsSarif.json'))
+        sarif.runs[0].results.any { finding ->
+            finding.locations.any { it.physicalLocation.artifactLocation.uri == 'src/Buggy.java' }
+        }
+        !new File(tempDir, 'spotbugsTempSarif.json').exists()
     }
 
     void 'executeSpotbugs uses toolchain-provided java executable when available'() {
@@ -1206,12 +1244,16 @@ class SpotBugsMojoTest extends Specification {
         mojo.bugCount >= 1
     }
 
-    void 'executeSpotbugs includes custom jvmArgs and systemPropertyVariables without error'() {
+    void 'executeSpotbugs passes custom JVM properties and preserves source-relative SARIF paths by default'() {
         given:
         File classesDir = compileBuggyClass(tempDir)
         SpotBugsMojo mojo = buildExecuteSpotbugsMojo(tempDir, classesDir, realClasspathArtifacts())
         mojo.jvmArgs = '-Dcustom.arg=true'
+        mojo.log = Mock(Log) { isDebugEnabled() >> true }
         mojo.systemPropertyVariables = ['my.sys.prop': 'value']
+        mojo.sarifOutput = true
+        mojo.sarifOutputDirectory = tempDir
+        mojo.sarifOutputFilename = 'result.sarif'
         File outputFile = new File(tempDir, 'spotbugsXml.xml')
 
         when:
@@ -1219,6 +1261,14 @@ class SpotBugsMojoTest extends Specification {
 
         then:
         outputFile.exists()
+        1 * mojo.log.debug({ message ->
+            String command = message.toString()
+            command.startsWith('SpotBugs command:') && command.contains('-Dcustom.arg=true') && command.contains('-Dmy.sys.prop=value')
+        })
+        def sarif = new JsonSlurper().parse(new File(tempDir, 'result.sarif'))
+        sarif.runs[0].results.any { finding ->
+            finding.locations.any { it.physicalLocation.artifactLocation.uri == 'Buggy.java' }
+        }
     }
 
     void 'executeSpotbugs throws MojoExecutionException on timeout'() {
@@ -1413,8 +1463,11 @@ class SpotBugsMojoTest extends Specification {
         }
         MavenProject project = Mock(MavenProject) {
             getName() >> 'test-project'
-            getCompileSourceRoots() >> []
-            getTestCompileSourceRoots() >> []
+            getBasedir() >> baseDir
+            getResources() >> []
+            getTestResources() >> []
+            getCompileSourceRoots() >> [new File(baseDir, 'src/main/java').absolutePath]
+            getTestCompileSourceRoots() >> [new File(baseDir, 'src').absolutePath]
             getCompileClasspathElements() >> []
             getTestClasspathElements() >> []
             getBuild() >> build
@@ -1422,13 +1475,17 @@ class SpotBugsMojoTest extends Specification {
             getRemoteProjectRepositories() >> []
         }
         MavenSession session = Mock(MavenSession) {
+            getExecutionRootDirectory() >> baseDir.canonicalPath
             getCurrentProject() >> project
         }
 
         SpotBugsMojo mojo = new SpotBugsMojo()
         mojo.log = Mock(Log) { isDebugEnabled() >> false }
         mojo.session = session
-        mojo.resourceManager = Mock(org.codehaus.plexus.resource.ResourceManager)
+        mojo.resourceManager = new DefaultResourceManager([
+            (FileResourceLoader.ID): new FileResourceLoader(),
+            (URLResourceLoader.ID): new URLResourceLoader()
+        ])
         mojo.pluginArtifacts = pluginArtifactsList
         mojo.classFilesDirectory = classesDir
         mojo.testClassFilesDirectory = new File(baseDir, 'nonexistent-test-classes')

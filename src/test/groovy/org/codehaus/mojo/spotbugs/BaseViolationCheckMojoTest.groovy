@@ -495,8 +495,40 @@ class BaseViolationCheckMojoTest extends Specification {
     }
 
     // -------------------------------------------------------------------------
-    // execute() – quiet flag
+    // execute() – logging levels and quiet flag
     // -------------------------------------------------------------------------
+
+    void 'disabling info or error logs never changes the failure count for mixed priorities'() {
+        given:
+        Log log = Mock() {
+            isInfoEnabled() >> info
+            isErrorEnabled() >> errors
+        }
+        new File(tempDir, 'Foo.class').createNewFile()
+        new File(tempDir, 'results.xml').text = '''<BugCollection>
+            <BugInstance type="HIGH" priority="1"><LongMessage>Severe</LongMessage></BugInstance>
+            <BugInstance type="LOW" priority="3"><LongMessage>Minor</LongMessage></BugInstance>
+        </BugCollection>'''
+        def mojo = new ConcreteCheckMojo(log: log, classFilesDirectory: tempDir,
+            spotbugsXmlOutputDirectory: tempDir, spotbugsXmlOutputFilename: 'results.xml',
+            failOnError: true, failThreshold: 'Medium')
+
+        when:
+        mojo.execute()
+
+        then:
+        def failure = thrown(MojoExecutionException)
+        failure.message == 'failed with 1 bugs and 0 errors'
+        (errors ? 1 : 0) * log.error({ it.toString().contains('Severe') })
+        (info ? 1 : 0) * log.info({ it.toString().contains('Minor') })
+        0 * log.error(_)
+
+        where:
+        info  | errors
+        true  | false
+        false | true
+        false | false
+    }
 
     void 'execute() does not log individual bugs when quiet=true'() {
         given:
