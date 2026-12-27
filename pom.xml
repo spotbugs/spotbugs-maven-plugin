@@ -130,7 +130,7 @@
         <slf4jVersion>2.0.20</slf4jVersion>
 
         <groovyVersion>6.0.1</groovyVersion>
-        <javaparserVersion>3.28.2</javaparserVersion>
+        <javaparserVersion>3.29.0</javaparserVersion>
 
         <doxiaVersion>2.2.0</doxiaVersion>
         <doxiaSiteToolsVersion>2.2.0</doxiaSiteToolsVersion>
