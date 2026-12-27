@@ -14,7 +14,7 @@ Maven Mojo Plug-In to generate reports based on the [SpotBugs](https://github.co
 
 * Java 21+ is required to build the spotbugs maven plugin.
 * Usage allowed to currently supported jdks (ie 21, 25, and 27).
-* Maven 3.9.16 is required to build the spotbugs maven plugin.
+* Maven 3.10.3 is required to build the spotbugs maven plugin.
 
 ## Running spotbugs-maven-plugin Requirements
 

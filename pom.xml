@@ -113,7 +113,7 @@
         <!-- Reproducible Builds: override timestamp value from parent -->
         <project.build.outputTimestamp>1791778497</project.build.outputTimestamp>
 
-        <jacoco.minimum.coverage>0.63</jacoco.minimum.coverage>
+        <jacoco.minimum.coverage>0.80</jacoco.minimum.coverage>
 
         <!-- Override spotbugs to this version from base-parent -->
         <spotbugs.version>4.10.5</spotbugs.version>
@@ -129,8 +129,8 @@
         <log4j2.version>2.26.1</log4j2.version>
         <slf4jVersion>2.0.20</slf4jVersion>
 
-        <groovyVersion>6.0.1</groovyVersion>
-        <javaparserVersion>3.28.2</javaparserVersion>
+        <groovyVersion>6.0.2</groovyVersion>
+        <javaparserVersion>3.29.0</javaparserVersion>
 
         <doxiaVersion>2.2.0</doxiaVersion>
         <doxiaSiteToolsVersion>2.2.0</doxiaSiteToolsVersion>
@@ -186,7 +186,7 @@
         <jaxen.version>2.1.0</jaxen.version>
         <lang3.version>3.22.0</lang3.version>
         <logging.version>1.4.0</logging.version>
-        <saxon.he.version>12.10</saxon.he.version>
+        <saxon.he.version>13.1</saxon.he.version>
         <velocity.version>2.5</velocity.version>
 
         <!-- Automatic Module Name -->

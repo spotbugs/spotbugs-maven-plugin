@@ -75,6 +75,31 @@ class CheckMojoHarnessTest {
 </BugCollection>
 '''
 
+    @Test
+    @InjectMojo(goal = 'check', pom = POM)
+    @MojoParameter(name = 'packaging', value = 'pom')
+    void pomModulesIgnoreStaleResults(CheckMojo mojo, @TempDir File tempDir) {
+        mojo.classFilesDirectory = tempDir
+        new File(tempDir, 'Stale.class').createNewFile()
+        mojo.spotbugsXmlOutputDirectory = tempDir
+        new File(tempDir, mojo.spotbugsXmlOutputFilename).text = SPOTBUGS_XML_WITH_BUGS
+
+        mojo.execute()
+    }
+
+    @Test
+    @InjectMojo(goal = 'check', pom = POM)
+    @MojoParameter(name = 'failThreshold', value = 'High')
+    void onlyHighPriorityBugsCountTowardsFailure(CheckMojo mojo, @TempDir File tempDir) {
+        mojo.classFilesDirectory = tempDir
+        new File(tempDir, 'Foo.class').createNewFile()
+        mojo.spotbugsXmlOutputDirectory = tempDir
+        new File(tempDir, mojo.spotbugsXmlOutputFilename).text = SPOTBUGS_XML_TWO_BUGS
+
+        def failure = assertThrows(MojoExecutionException) { mojo.execute() }
+        assertEquals('failed with 1 bugs and 0 errors', failure.message)
+    }
+
     /**
      * Verifies that the harness can load the check mojo from the test POM and that
      * key parameters have their expected defaults.
