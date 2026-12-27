@@ -133,22 +133,22 @@
         <javaparserVersion>3.28.2</javaparserVersion>
 
         <doxiaVersion>2.2.0</doxiaVersion>
-        <doxiaSiteToolsVersion>2.1.0</doxiaSiteToolsVersion>
+        <doxiaSiteToolsVersion>2.2.0</doxiaSiteToolsVersion>
 
         <mavenSharedUtilsVersion>3.5.0</mavenSharedUtilsVersion>
         <mavenReportingApiVersion>4.1.0</mavenReportingApiVersion>
-        <mavenReportingVersion>4.0.0</mavenReportingVersion>
-        <mavenVersion>3.10.2</mavenVersion>
+        <mavenReportingVersion>4.1.0</mavenReportingVersion>
+        <mavenVersion>3.10.3</mavenVersion>
 
         <!-- Maven minimum version -->
-        <maven.min-version>3.9.16</maven.min-version>
+        <maven.min-version>3.10.3</maven.min-version>
 
-        <resolver.version>2.0.26</resolver.version>
+        <resolver.version>2.0.27</resolver.version>
 
         <plexusComponentAnnotationsVersion>2.2.0</plexusComponentAnnotationsVersion>
-        <plexusResourcesVersion>1.4.2</plexusResourcesVersion>
-        <plexusUtilsVersion>4.2.0</plexusUtilsVersion>
-        <plexusVelocityVersion>2.4.0</plexusVelocityVersion>
+        <plexusResourcesVersion>1.5.0</plexusResourcesVersion>
+        <plexusUtilsVersion>4.3.0</plexusUtilsVersion>
+        <plexusVelocityVersion>2.4.1</plexusVelocityVersion>
         <plexusXmlVersion>3.1.2</plexusXmlVersion>
 
         <download-plugin.version>2.2.0</download-plugin.version>
@@ -156,7 +156,7 @@
         <find-and-replace-plugin.version>1.0.5</find-and-replace-plugin.version>
         <pluginPluginVersion>3.16.0</pluginPluginVersion>
         <l10nPluginVersion>1.3.1</l10nPluginVersion>
-        <codenarcPluginVersion>0.1</codenarcPluginVersion>
+        <codenarcPluginVersion>1.0.0</codenarcPluginVersion>
         <gmavenPluginVersion>5.1.0</gmavenPluginVersion>
 
         <spotbugsTestDebug>false</spotbugsTestDebug>
@@ -171,7 +171,7 @@
         <!-- Used by Integration tests -->
         <findsecbugs.version>1.14.0</findsecbugs.version>
         <servletApiVersion>6.1.0</servletApiVersion>
-        <sb-contrib.version>7.6.10</sb-contrib.version>
+        <sb-contrib.version>7.7.4</sb-contrib.version>
 
         <!-- Targeted patches -->
         <asm.version>9.11.1</asm.version>
@@ -640,7 +640,7 @@
                 </plugin>
 
                 <plugin>
-                    <groupId>io.github.crizzis</groupId>
+                    <groupId>com.github.hazendaz.maven</groupId>
                     <artifactId>codenarc-maven-plugin</artifactId>
                     <version>${codenarcPluginVersion}</version>
                     <configuration>
@@ -670,6 +670,18 @@
         </pluginManagement>
 
         <plugins>
+            <!-- TODO: JWL Delete after base-parent 65 released -->
+            <plugin>
+                <groupId>org.openrewrite.maven</groupId>
+                <artifactId>rewrite-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>default</id>
+                        <phase>none</phase>
+                    </execution>
+                </executions>
+            </plugin>
+
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>build-helper-maven-plugin</artifactId>
@@ -894,7 +906,7 @@
             </plugin>
 
             <plugin>
-                <groupId>io.github.crizzis</groupId>
+                <groupId>com.github.hazendaz.maven</groupId>
                 <artifactId>codenarc-maven-plugin</artifactId>
                 <executions>
                     <execution>
@@ -916,19 +928,6 @@
                         </goals>
                     </execution>
                 </executions>
-            </plugin>
-
-            <plugin>
-                <groupId>org.openrewrite.maven</groupId>
-                <artifactId>rewrite-maven-plugin</artifactId>
-                <configuration>
-                    <exclusions>
-                        <!-- Open rewrite cannot handle non packaged groovy files used by maven invoker. -->
-                        <exclusion>**/*verify.groovy</exclusion>
-                        <!-- Open rewrite cannot handle groovy traits. -->
-                        <exclusion>**/*SpotBugsPluginsTrait.groovy</exclusion>
-                    </exclusions>
-                </configuration>
             </plugin>
 
             <plugin>
@@ -959,7 +958,7 @@
                 <artifactId>l10n-maven-plugin</artifactId>
             </plugin>
             <plugin>
-                <groupId>io.github.crizzis</groupId>
+                <groupId>com.github.hazendaz.maven</groupId>
                 <artifactId>codenarc-maven-plugin</artifactId>
             </plugin>
             <plugin>
