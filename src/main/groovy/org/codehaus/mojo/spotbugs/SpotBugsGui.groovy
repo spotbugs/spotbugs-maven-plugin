@@ -156,7 +156,7 @@ class SpotBugsGui extends AbstractMojo implements SpotBugsPluginsTrait {
 
         Toolchain toolchain = toolchainManager?.getToolchainFromBuildContext('jdk', session)
 
-        String javaExecutable = ProcessHandle.current().info().command().orElse("java");
+        String javaExecutable = JavaExecutable.current()
 
         if (toolchain != null) {
             String toolchainPath = toolchain.findTool('java')
