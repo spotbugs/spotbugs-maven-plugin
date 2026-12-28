@@ -126,7 +126,6 @@
         <byte-buddy.version>1.18.17</byte-buddy.version>
         <javabean-tester.version>2.13.0</javabean-tester.version>
         <junitVersion>6.1.3</junitVersion>
-        <log4j2.version>2.26.1</log4j2.version>
         <slf4jVersion>2.0.20</slf4jVersion>
 
         <groovyVersion>6.0.2</groovyVersion>
@@ -406,7 +405,7 @@
             <artifactId>spotbugs</artifactId>
             <version>${spotbugs.version}</version>
             <exclusions>
-                <!-- We neither maven uses log4j2 so exclude it as we use slf4j -->
+                <!-- Remove exclusion after spotbugs 4.10.6 applied -->
                 <exclusion>
                     <groupId>org.apache.logging.log4j</groupId>
                     <artifactId>log4j-core</artifactId>
@@ -414,12 +413,7 @@
             </exclusions>
         </dependency>
 
-        <!-- Logging forced to slf4j due to spotbugs using log4j2 -->
-        <dependency>
-            <groupId>org.apache.logging.log4j</groupId>
-            <artifactId>log4j-to-slf4j</artifactId>
-            <version>${log4j2.version}</version>
-        </dependency>
+        <!-- Logging implementation set to slf4j simple -->
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
