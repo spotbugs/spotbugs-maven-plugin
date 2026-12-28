@@ -30,6 +30,6 @@ jobs:
         run: |
           sed -i "s|org/apache/maven/apache-maven/[^/]*/|org/apache/maven/apache-maven/${{ env.maven-version }}/|" .mvn/wrapper/maven-wrapper.properties
           sed -i "s|apache-maven-[^/]*-bin.zip|apache-maven-${{ env.maven-version }}-bin.zip|" .mvn/wrapper/maven-wrapper.properties
-          sed -i "s|^distributionSha512Sum=.*|distributionSha512Sum=${{ env.maven-sha512 }}|" .mvn/wrapper/maven-wrapper.properties
+          sed -i "s|^distributionSha256Sum=.*|distributionSha256Sum=${{ env.maven-sha256 }}|" .mvn/wrapper/maven-wrapper.properties
       - name: Integration Test with Maven ${{ env.maven-version }}
         run: ./mvnw verify --batch-mode --no-transfer-progress --show-version -Dinvoker.parallelThreads=8 -Dlicense.skip=true -Dmaven=${{ env.maven-version }} -Dmaven.min-version=${{ env.maven-version }} -DtestSrc=remote -Prun-its
