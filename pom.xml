@@ -176,10 +176,8 @@
         <!-- Targeted patches -->
         <asm.version>9.11.1</asm.version>
         <bcel.version>6.14.1</bcel.version>
-        <beanutils.version>1.11.0</beanutils.version>
         <codec.version>1.23.0</codec.version>
         <codenarc.version>4.0.0</codenarc.version>
-        <collections.version>3.2.2</collections.version>
         <gson.version>2.15.0</gson.version>
         <inject.version>1</inject.version>
         <io.version>2.22.0</io.version>
@@ -267,19 +265,9 @@
 
             <!-- Commons -->
             <dependency>
-                <groupId>commons-beanutils</groupId>
-                <artifactId>commons-beanutils</artifactId>
-                <version>${beanutils.version}</version>
-            </dependency>
-            <dependency>
                 <groupId>commons-codec</groupId>
                 <artifactId>commons-codec</artifactId>
                 <version>${codec.version}</version>
-            </dependency>
-            <dependency>
-                <groupId>commons-collections</groupId>
-                <artifactId>commons-collections</artifactId>
-                <version>${collections.version}</version>
             </dependency>
             <dependency>
                 <groupId>commons-io</groupId>
