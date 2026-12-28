@@ -21,6 +21,6 @@ jobs:
         with:
           cache: maven
           distribution: zulu
-          java-version: 27
+          java-version: 25
       - name: Integration Test with Maven
         run: ./mvnw --batch-mode --show-version -DtestSrc=remote -Prun-its verify -Dinvoker.parallelThreads=8 -Dlicense.skip=true --no-transfer-progress
