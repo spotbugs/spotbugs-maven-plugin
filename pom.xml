@@ -152,7 +152,6 @@
 
         <download-plugin.version>2.2.0</download-plugin.version>
         <execPluginVersion>3.8.0</execPluginVersion>
-        <find-and-replace-plugin.version>1.0.5</find-and-replace-plugin.version>
         <pluginPluginVersion>3.16.0</pluginPluginVersion>
         <l10nPluginVersion>1.3.1</l10nPluginVersion>
         <codenarcPluginVersion>1.0.0</codenarcPluginVersion>
@@ -736,6 +735,8 @@
                     <testGroovyDocOutputDirectory>${project.reporting.outputDirectory}/testgapidocs</testGroovyDocOutputDirectory>
                     <footer>${project.name} Groovy Documentation</footer>
                     <header>${project.name} Groovy Documentation</header>
+                    <noTimestamp>true</noTimestamp>
+                    <noVersionStamp>true</noVersionStamp>
                 </configuration>
                 <dependencies>
                     <dependency>
@@ -775,45 +776,6 @@
                             <goal>groovydocTests</goal>
                         </goals>
                         <phase>site</phase>
-                    </execution>
-                </executions>
-            </plugin>
-
-            <!-- Strip non-reproducible timestamps from GroovyDoc HTML before JAR packaging -->
-            <!-- Exists until https://github.com/groovy/GMavenPlus/issues/342 is resolved -->
-            <plugin>
-                <groupId>software.xdev</groupId>
-                <artifactId>find-and-replace-maven-plugin</artifactId>
-                <version>${find-and-replace-plugin.version}</version>
-                <executions>
-                    <execution>
-                        <id>strip-groovydoc-comment-timestamps</id>
-                        <goals>
-                            <goal>file-contents</goal>
-                        </goals>
-                        <phase>prepare-package</phase>
-                        <configuration>
-                            <baseDir>${project.reporting.outputDirectory}</baseDir>
-                            <recursive>true</recursive>
-                            <fileMask>.html</fileMask>
-                            <findRegex>on \w+ \w+ +\d+ \d+:\d+:\d+ \S+ \d+</findRegex>
-                            <replaceValue />
-                        </configuration>
-                    </execution>
-
-                    <execution>
-                        <id>strip-groovydoc-meta-date-tags</id>
-                        <goals>
-                            <goal>file-contents</goal>
-                        </goals>
-                        <phase>prepare-package</phase>
-                        <configuration>
-                            <baseDir>${project.reporting.outputDirectory}</baseDir>
-                            <recursive>true</recursive>
-                            <fileMask>.html</fileMask>
-                            <findRegex>&lt;meta name="date" content="[0-9-]+"\&gt;</findRegex>
-                            <replaceValue />
-                        </configuration>
                     </execution>
                 </executions>
             </plugin>
