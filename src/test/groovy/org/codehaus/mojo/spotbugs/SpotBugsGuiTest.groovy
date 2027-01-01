@@ -82,6 +82,9 @@ class SpotBugsGuiTest extends Specification {
             waitFor() >> 0
         }
         Log log = Mock()
+        String originalJavaHome = System.getProperty('java.home')
+        File javaHome = new File(dir, 'jdk')
+        System.setProperty('java.home', javaHome.absolutePath)
         MavenProject project = Stub(MavenProject) { getCompileClasspathElements() >> [] }
         MavenSession session = Stub(MavenSession) { getCurrentProject() >> project }
         SpotBugsGui gui = new SpotBugsGui(log: log, session: session, maxHeap: 512, effort: 'Default',
@@ -97,12 +100,16 @@ class SpotBugsGuiTest extends Specification {
         then:
         1 * _.start() >> {
             List<String> command = delegate.mockObject.instance.command()
-            assert command.first() == ProcessHandle.current().info().command().orElse('java')
+            String javaName = File.separatorChar == ('\\' as char) ? 'java.exe' : 'java'
+            assert command.first() == new File(javaHome, "bin/${javaName}").absolutePath
             assert command.takeRight(2) == ['edu.umd.cs.findbugs.LaunchAppropriateUI', '-effort:default']
             child
         }
         0 * log.error(_)
         0 * log.info(_)
+
+        cleanup:
+        System.setProperty('java.home', originalJavaHome)
 
         where:
         hasToolchain << [true, false]
